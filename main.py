@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-   VOLGA BOMBER BOT — Final Fixed Version
+   VOLGA BOMBER BOT — Final Fixed
    Token: 9039694484:AAFETHpizY6ECMzqoFGQl7SZIPt0A7m3EUI
    Owner: 8856309885
 """
@@ -126,16 +126,44 @@ HEADERS = {
 
 
 # ==================== CONFIG ACCESSORS ====================
-def cfg_bot_name(): return str(load_config().get("bot_name", "Volga Bomber"))
-def cfg_powered_by(): return str(load_config().get("powered_by", "⚡ 𝙑𝙤𝙡𝙜𝙖 𝘽𝙊𝙈𝘽𝙀𝙍 ⚡"))
-def cfg_owner_id(): return int(load_config().get("owner_id", 8856309885))
-def cfg_admin_ids(): return [int(x) for x in load_config().get("admin_ids", [8856309885])]
-def cfg_owner_username(): return str(load_config().get("owner_username", "@VolgaStocks"))
-def cfg_owner_link(): return str(load_config().get("owner_link", "https://t.me/VolgaStocks"))
-def cfg_channel_link(): return str(load_config().get("official_channel_link", "https://t.me/+NMkWZIXFtrszMzI9"))
-def cfg_welcome_bonus(): return int(load_config().get("welcome_bonus_credits", 2000))
-def cfg_refer_bonus(): return int(load_config().get("refer_bonus_credits", 100))
-def cfg_allowed_groups(): return [int(g) for g in load_config().get("allowed_groups", []) if str(g).lstrip("-").isdigit()]
+def cfg_bot_name():
+    return str(load_config().get("bot_name", "Volga Bomber"))
+
+
+def cfg_powered_by():
+    return str(load_config().get("powered_by", "⚡ 𝙑𝙤𝙡𝙜𝙖 𝘽𝙊𝙈𝘽𝙀𝙍 ⚡"))
+
+
+def cfg_owner_id():
+    return int(load_config().get("owner_id", 8856309885))
+
+
+def cfg_admin_ids():
+    return [int(x) for x in load_config().get("admin_ids", [8856309885])]
+
+
+def cfg_owner_username():
+    return str(load_config().get("owner_username", "@VolgaStocks"))
+
+
+def cfg_owner_link():
+    return str(load_config().get("owner_link", "https://t.me/VolgaStocks"))
+
+
+def cfg_channel_link():
+    return str(load_config().get("official_channel_link", "https://t.me/+NMkWZIXFtrszMzI9"))
+
+
+def cfg_welcome_bonus():
+    return int(load_config().get("welcome_bonus_credits", 2000))
+
+
+def cfg_refer_bonus():
+    return int(load_config().get("refer_bonus_credits", 100))
+
+
+def cfg_allowed_groups():
+    return [int(g) for g in load_config().get("allowed_groups", []) if str(g).lstrip("-").isdigit()]
 
 
 def cfg_btn_theme(group):
@@ -144,8 +172,12 @@ def cfg_btn_theme(group):
     return val if val in ("primary", "success", "danger") else None
 
 
-def is_owner(uid): return int(uid) == cfg_owner_id()
-def is_admin(uid): return int(uid) in cfg_admin_ids() or is_owner(uid)
+def is_owner(uid):
+    return int(uid) == cfg_owner_id()
+
+
+def is_admin(uid):
+    return int(uid) in cfg_admin_ids() or is_owner(uid)
 
 
 def is_group_allowed(chat_id):
@@ -195,15 +227,18 @@ init_db()
 
 
 def set_state(cid, st):
-    with STATE_LOCK: USER_STATE[cid] = st
+    with STATE_LOCK:
+        USER_STATE[cid] = st
 
 
 def get_state(cid):
-    with STATE_LOCK: return USER_STATE.get(cid)
+    with STATE_LOCK:
+        return USER_STATE.get(cid)
 
 
 def pop_state(cid):
-    with STATE_LOCK: return USER_STATE.pop(cid, None)
+    with STATE_LOCK:
+        return USER_STATE.pop(cid, None)
 
 
 def get_user(uid):
@@ -275,18 +310,23 @@ def increment_bombs_count(uid, count=1):
 # ==================== PREMIUM ====================
 def is_premium(uid):
     u = get_user(uid)
-    if not u: return False
+    if not u:
+        return False
     exp = float(u.get("premium_expiry") or 0)
     return exp == -1 or exp > time.time()
 
 
 def get_premium_label(uid):
-    if is_owner(uid): return "OWNER (UNLIMITED)"
-    if is_admin(uid): return "ADMIN (UNLIMITED)"
+    if is_owner(uid):
+        return "OWNER (UNLIMITED)"
+    if is_admin(uid):
+        return "ADMIN (UNLIMITED)"
     u = get_user(uid)
-    if not u: return "FREE USER"
+    if not u:
+        return "FREE USER"
     exp = float(u.get("premium_expiry") or 0)
-    if exp == -1: return "VIP PREMIUM (LIFETIME)"
+    if exp == -1:
+        return "VIP PREMIUM (LIFETIME)"
     if exp > time.time():
         rem = int(exp - time.time())
         return f"VIP PREMIUM ({rem//86400}D {(rem%86400)//3600}H {(rem%3600)//60}M)"
@@ -330,8 +370,10 @@ def list_premium_users():
 def get_bot_username():
     global BOT_USERNAME_CACHE
     if not BOT_USERNAME_CACHE:
-        try: BOT_USERNAME_CACHE = bot.get_me().username or ""
-        except: BOT_USERNAME_CACHE = ""
+        try:
+            BOT_USERNAME_CACHE = bot.get_me().username or ""
+        except:
+            BOT_USERNAME_CACHE = ""
     return BOT_USERNAME_CACHE
 
 
@@ -341,7 +383,8 @@ def get_referral_link(uid):
 
 
 def save_pending_referrer_if_brand_new(uid, ref_id, is_brand_new):
-    if not is_brand_new or not ref_id or int(ref_id) == int(uid): return
+    if not is_brand_new or not ref_id or int(ref_id) == int(uid):
+        return
     with DB_LOCK:
         conn = get_db_conn()
         c = conn.cursor()
@@ -354,7 +397,8 @@ def save_pending_referrer_if_brand_new(uid, ref_id, is_brand_new):
 
 def process_referral_reward(uid):
     u = get_user(uid)
-    if not u or u.get("joined_channels"): return
+    if not u or u.get("joined_channels"):
+        return
     pending_ref = u.get("pending_referrer")
     credited_ref = None
     reward = cfg_refer_bonus()
@@ -383,7 +427,8 @@ def process_referral_reward(uid):
             f"👥 <b>Total Refs:</b> <b>{total_refs}</b>",
         ], use_quote=True)
         sent = safe_send_message(credited_ref, notif)
-        if sent: trigger_reaction_4s(credited_ref, sent.message_id, "🎉")
+        if sent:
+            trigger_reaction_4s(credited_ref, sent.message_id, "🎉")
 
 
 # ==================== FORCE JOIN ====================
@@ -411,7 +456,8 @@ def add_force_join(ch_id, link, title):
 
 def delete_force_join(identifier):
     rows = get_force_joins()
-    if not rows: return None
+    if not rows:
+        return None
     if identifier.lower() == "all":
         with DB_LOCK:
             conn = get_db_conn()
@@ -430,7 +476,8 @@ def delete_force_join(identifier):
             if r["channel_id"].lower().lstrip("@") == clean_id or r["channel_id"] == identifier.strip():
                 target_ch = r
                 break
-    if not target_ch: return None
+    if not target_ch:
+        return None
     with DB_LOCK:
         conn = get_db_conn()
         c = conn.cursor()
@@ -456,9 +503,11 @@ def _check_single_channel(ch_str, uid):
 
 
 def check_all_force_joins(uid):
-    if is_admin(uid): return True
+    if is_admin(uid):
+        return True
     channels = get_force_joins()
-    if not channels: return True
+    if not channels:
+        return True
     now = time.time()
     if uid in JOIN_CACHE and (now - JOIN_CACHE[uid]) < JOIN_CACHE_TTL:
         return True
@@ -490,7 +539,8 @@ def create_redeem_code(credits, uses, custom_code=None):
         if not custom_code:
             while True:
                 c.execute("SELECT 1 FROM redeem_codes WHERE code = ?", (clean_code,))
-                if not c.fetchone(): break
+                if not c.fetchone():
+                    break
                 clean_code = generate_volga_secret_code(8)
         c.execute("""INSERT OR REPLACE INTO redeem_codes (code, credits, uses_left, max_uses, created_at)
                      VALUES (?, ?, ?, ?, ?)""", (clean_code, int(credits), int(uses), int(uses), now_str))
@@ -546,9 +596,7 @@ def redeem_code_for_user(uid, raw_code):
 # ==================== UI HELPERS ====================
 DIVIDER = "━━━━━━━━━━━━━━━━━━━━"
 _SMALL_CAPS_MAP = str.maketrans("abcdefghijklmnopqrstuvwxyz", "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ")
-def sc(text): return str(text).translate(_SMALL_CAPS_MAP)
-def owner_footer_line(): return f"👑 Owner: {html.escape(cfg_owner_username())}"
-def powered_by_line(): return f"⚡ <i>{sc('Powered by')}</i> {html.escape(cfg_powered_by())}"
 
 
-def progress_bar(current, total=10, width=10)
+def sc(text):
+    return str(text).translate(_SMA
