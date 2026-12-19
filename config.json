@@ -1,17 +1,19 @@
 {
   "bot_token": "9039694484:AAFETHpizY6ECMzqoFGQl7SZIPt0A7m3EUI",
-  "bot_name": "Volga Bomber",                                                                     "powered_by": "⚡ 𝙑𝙤𝙡𝙜𝙖 𝘽𝙊𝙈𝘽𝙀𝙍 ⚡",
+  "bot_name": "Volga Bomber",
+  "powered_by": "⚡ 𝙑𝙤𝙡𝙜𝙖 𝘽𝙊𝙈𝘽𝙀𝙍 ⚡",
   "owner_id": 8856309885,
-  "admin_ids": [
-    8856309885
-  ],                                                                                              "owner_username": "@VolgaStocks",
+  "admin_ids": [8856309885],
+  "owner_username": "@VolgaStocks",
   "owner_link": "https://t.me/VolgaStocks",
-  "official_channel_link": "https://t.me/+NMkWZIXFtrszMzI9",                                      "welcome_bonus_credits": 2000,
+  "official_channel_link": "https://t.me/+NMkWZIXFtrszMzI9",
+  "welcome_bonus_credits": 2000,
   "refer_bonus_credits": 100,
   "allowed_groups": [],
   "button_themes": {
     "bomber": "danger",
     "utility": "danger",
-    "links": "primary",                                                                             "admin": "danger"
+    "links": "primary",
+    "admin": "danger"
   }
 }
